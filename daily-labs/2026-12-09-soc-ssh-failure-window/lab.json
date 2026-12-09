@@ -1,0 +1,6 @@
+{
+  "theme": "soc",
+  "title": "Detección de ráfagas SSH por origen",
+  "summary": "Ventana móvil con alertas JSONL, datos sintéticos y pruebas de umbral.",
+  "commit": "feat(soc): add tested SSH failure burst detection"
+}

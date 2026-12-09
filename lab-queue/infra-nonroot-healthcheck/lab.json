@@ -1,0 +1,6 @@
+{
+  "theme": "infra",
+  "title": "Servicio de salud en un contenedor sin root",
+  "summary": "Imagen mínima, healthcheck HTTP y pruebas del contrato de respuesta.",
+  "commit": "feat(infra): add non-root service with HTTP healthcheck"
+}

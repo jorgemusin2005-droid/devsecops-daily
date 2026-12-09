@@ -1,0 +1,6 @@
+{
+  "theme": "docs",
+  "title": "Contrato de salida para auditorías automatizadas",
+  "summary": "Guía y verificador probado para distinguir hallazgos de errores de ejecución.",
+  "commit": "docs(docs): define and test audit report exit codes"
+}

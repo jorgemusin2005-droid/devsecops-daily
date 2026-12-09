@@ -1,0 +1,42 @@
+{
+  "baseline": [
+    4,
+    5,
+    4,
+    6,
+    5,
+    4,
+    5,
+    6
+  ],
+  "evaluation": [
+    {
+      "count": 5,
+      "anomaly": false
+    },
+    {
+      "count": 6,
+      "anomaly": false
+    },
+    {
+      "count": 7,
+      "anomaly": false
+    },
+    {
+      "count": 8,
+      "anomaly": false
+    },
+    {
+      "count": 12,
+      "anomaly": true
+    },
+    {
+      "count": 16,
+      "anomaly": true
+    },
+    {
+      "count": 7,
+      "anomaly": true
+    }
+  ]
+}

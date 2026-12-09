@@ -1,0 +1,6 @@
+{
+  "theme": "ai-security",
+  "title": "Línea base de anomalías en volumen de autenticación",
+  "summary": "Experimento reproducible con puntuación z y métricas en un conjunto separado.",
+  "commit": "feat(ai-security): add measured authentication-volume baseline"
+}

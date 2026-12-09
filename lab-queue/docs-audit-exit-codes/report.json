@@ -1,0 +1,1 @@
+{"findings":[{"control":"Explicit non-root user","status":"pass"},{"control":"Read-only root filesystem","status":"unknown"}]}

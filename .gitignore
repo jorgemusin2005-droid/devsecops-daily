@@ -1,0 +1,11 @@
+.env
+.env.*
+*.pem
+*.key
+*.p12
+__pycache__/
+*.py[cod]
+.venv/
+daily-labs/.daily.lock
+daily-labs/.prepare-*/
+daily-labs/.index-*
