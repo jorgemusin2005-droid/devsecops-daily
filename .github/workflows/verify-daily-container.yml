@@ -1,0 +1,46 @@
+name: Verify daily lab container
+on:
+  push:
+    branches: ['verify/daily-lab-2026-12-10-container']
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: bash
+        working-directory: daily-labs/2026-12-10-infra-nonroot-healthcheck
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          ref: '3787b997e57046c62829be11693dde9fb6a34188'
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Run unit tests at the PR head
+        run: |
+          test "$(git rev-parse HEAD)" = '3787b997e57046c62829be11693dde9fb6a34188'
+          python -B -m unittest -v
+      - name: Build and verify Docker healthcheck
+        run: |
+          docker build --pull -t daily-health .
+          trap 'docker rm -f daily-health >/dev/null 2>&1 || true' EXIT
+          docker run --rm -d --name daily-health --read-only --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:8080:8080 daily-health
+          status=starting
+          for i in {1..35}; do
+            status=$(docker inspect --format '{{.State.Health.Status}}' daily-health)
+            [[ "$status" == starting ]] || break
+            sleep 2
+          done
+          docker inspect --format '{{json .State.Health}}' daily-health
+          test "$status" = healthy
+          test "$(docker exec daily-health id -u)" = 65532
+          test "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' daily-health)" = true
+          test "$(curl --fail --silent --show-error http://127.0.0.1:8080/health)" = '{"status":"ok"}'
+          test "$(curl --silent --show-error -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/missing)" = 404
+          echo 'Healthcheck healthy, UID 65532, read-only root filesystem, HTTP 200 and 404 verified.'
