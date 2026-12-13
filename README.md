@@ -1,6 +1,23 @@
 # Daily DevSecOps Labs
 
-Prepara una entrega por día siguiendo la rotación **Ciberseguridad → ASIR → IA aplicada a seguridad → Mejora continua**. Cada entrega incluye una guía, código, evidencia sintética y pruebas ejecutables. El [índice](daily-labs/README.md) enlaza la [primera entrega del 9 de diciembre de 2026](daily-labs/2026-12-09-soc-ssh-failure-window/README.md), un detector de ráfagas SSH.
+Prácticas breves de sistemas, ciberseguridad defensiva y análisis de datos. Cada entrega publicada incluye el código y una forma de comprobar el resultado con datos de ejemplo.
+
+## Tres prácticas para empezar
+
+| Práctica | Qué puedes comprobar | Evidencia |
+| --- | --- | --- |
+| [Contenedor sin privilegios](daily-labs/2026-12-10-infra-nonroot-healthcheck/) | El servicio devuelve `200` en `/health` y `404` en una ruta desconocida. La prueba también revisa el usuario y el control de salud del Dockerfile. | [3 pruebas](daily-labs/2026-12-10-infra-nonroot-healthcheck/test_service.py) |
+| [Alertas de autenticación SSH](daily-labs/2026-12-09-soc-ssh-failure-window/) | La muestra genera una alerta. Se comprueban los límites de la ventana temporal, el rearme y los registros inválidos. | [4 pruebas](daily-labs/2026-12-09-soc-ssh-failure-window/test_detect.py) |
+| [Anomalías en el volumen de accesos](daily-labs/2026-12-11-ai-auth-volume-baseline/) | En siete observaciones sintéticas hay dos aciertos positivos, tres negativos, un falso positivo y un falso negativo. | [3 pruebas](daily-labs/2026-12-11-ai-auth-volume-baseline/test_evaluate.py) |
+
+Para ejecutar la primera práctica desde la raíz con Python 3.11 o posterior, usa estos dos comandos.
+
+```sh
+cd daily-labs/2026-12-10-infra-nonroot-healthcheck
+python -m unittest discover -v
+```
+
+El mismo comando de pruebas funciona dentro de cada carpeta. El [índice](daily-labs/README.md) contiene las entregas publicadas. El [flujo de GitHub Actions](.github/workflows/daily-labs.yml) prepara archivos para revisión. La cola de ejercicios y los artefactos generados se contabilizan por separado.
 
 ## Uso diario
 
